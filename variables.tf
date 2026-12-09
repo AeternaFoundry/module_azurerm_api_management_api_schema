@@ -11,6 +11,11 @@ Optional:
     - components
     - definitions
     - value
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     components          = optional(string)
     definitions         = optional(string)
     value               = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

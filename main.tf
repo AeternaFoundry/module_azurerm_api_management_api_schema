@@ -9,5 +9,15 @@ resource "azurerm_api_management_api_schema" "api_management_api_schemas" {
   components          = each.value.components
   definitions         = each.value.definitions
   value               = each.value.value
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
